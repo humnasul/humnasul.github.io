@@ -18,7 +18,7 @@ const POSTS = [
     title: "How students choose between AI tools",
     body: `I’ve been researching what makes someone reach for ChatGPT, Claude, Copilot, or something else — and how they decide whether to trust the output.
 
-Write more here! What you’ve found so far, what surprised you, what you’re trying next.`
+TBD - ignore below!`
   },
   {
     date: "2026-09-15",
@@ -26,7 +26,7 @@ Write more here! What you’ve found so far, what surprised you, what you’re t
     title: "Agentic retrieval experiments",
     body: `Exploring multi-agent systems, structured retrieval, document reasoning, and better ways to work with messy data.
 
-Add details here: what you built, what broke, what you learned.`
+TBD - ignore below!`
   },
   {
     date: "2026-09-01",
