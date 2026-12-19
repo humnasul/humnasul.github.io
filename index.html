@@ -421,14 +421,35 @@
   .industry-bullets li:last-child{margin-bottom:0}
   .industry-bullets li::marker{color:var(--entry-c,var(--accent))}
   .industry-bullets strong,.entry .detail strong{color:var(--ink);font-weight:600}
-  .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
-  .project-card{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--pc,var(--accent));border-radius:12px;padding:18px;min-width:0}
+  .project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+  .project-card{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--pc,var(--accent));border-radius:12px;padding:20px 22px;min-width:0;display:flex;flex-direction:column}
+  .project-card > a{margin-top:auto;align-self:flex-start}
+  .project-card .project-tags{margin-bottom:14px}
   .project-card h4{font:500 21px/1.25 var(--serif);margin:0 0 8px}
   .project-card p{font:400 14px/1.55 var(--sans);color:var(--ink-2);margin:0 0 12px}
   .project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
   .project-tags span{font:500 11px/1.4 var(--sans);padding:4px 8px;border-radius:999px;background:var(--paper-2)}
   .project-card a{font:500 12px var(--mono);color:var(--accent)}
   @media (min-width:881px){aside{overflow-y:auto}}
+
+  /* ============ TOOLS USED (per project) ============ */
+  .tool-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding-top:10px;border-top:1px dashed var(--rule)}
+  .tool-chips .tc-label{width:100%;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .tool{display:inline-flex;align-items:center;gap:6px;font:500 11.5px/1.3 var(--mono);
+    padding:4px 9px;border-radius:6px;color:color-mix(in srgb,var(--tc) 75%,#1d1b22);
+    background:color-mix(in srgb,var(--tc) 9%,#fff);border:1px solid color-mix(in srgb,var(--tc) 30%,transparent)}
+  .tool::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tc)}
+
+  /* ============ VIEW MORE (projects) ============ */
+  .project-card[hidden]{display:none}
+  .project-card.reveal{animation:rise .45s ease both}
+  .more-wrap{display:flex;justify-content:center;margin:22px 0 0}
+  .more-btn{all:unset;cursor:pointer;font:500 14px var(--sans);padding:11px 22px;border-radius:999px;
+    border:1px solid var(--rule);background:#fff;color:var(--ink);transition:transform .2s,border-color .2s,color .2s,box-shadow .2s}
+  .more-btn:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent);
+    box-shadow:0 10px 22px -14px var(--accent)}
+  .more-btn .n{color:var(--ink-3);font-weight:400;margin-left:4px}
+  .more-btn[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -611,45 +632,53 @@
       <p class="eyebrow">Projects</p>
       <h2>Building &amp; <em>connecting</em>.</h2>
       <h3>Projects</h3>
+      <!--
+        TOOLS: on each project card, list what you used in data-tools, separated by commas, e.g.
+        <article class="project-card" data-tools="Python, Claude API, Figma">
+        They show up as "Built with" chips on the card.
+        Only the first 6 projects show at first; "view more" reveals 6 more at a time,
+        so put your favorite projects at the top.
+      -->
       <div class="project-grid">
-        <article class="project-card" style="--pc:var(--c3)">
+        <article class="project-card" style="--pc:var(--c3)" data-tools="">
           <h4>PionAir</h4>
           <p>Applying AI and data methods to problems in the biological sciences &amp; environmental conservation.</p>
           <div class="project-tags"><span>Machine Learning</span><span>Data Management</span><span>Healthcare</span></div>
           <a href="https://github.com/humnasul/pionair-hack" target="_blank" rel="noopener">View project →</a>
         </article>
         <!-- Duplicate this card for additional projects. -->
-        <article class="project-card" style="--pc:var(--c2)">
+        <article class="project-card" style="--pc:var(--c2)" data-tools="">
           <h4>Phish & Chips</h4><p>Developing solutions to mitigating compliance towards voice AI scams on messaging platforms.</p>
           <div class="project-tags"><span>AI Governance</span><span>Data Privacy</span><span>Generative AI</span></div>
           <a href="https://github.com/humnasul/phish-and-chips" target="_blank" rel="noopener">View project →</a>
         </article>
-        <article class="project-card" style="--pc:var(--c2)">
+        <article class="project-card" style="--pc:var(--c2)" data-tools="Claude">
           <h4>Invoice Review - Claude Build Day</h4><p>Visualizing the invoice approval process in large corporations w/ agentic AI integration</p>
           <div class="project-tags"><span>Agentic AI</span><span>Data Visualization</span><span>Financial</span></div>
           <a href="https://github.com/humnasul/invoice-review-tbd" target="_blank" rel="noopener">View project →</a>
         </article>
-        <article class="project-card" style="--pc:var(--c3)">
+        <article class="project-card" style="--pc:var(--c3)" data-tools="">
           <h4>The Fallacy of Personal Validation</h4>
           <p>Exploring the effect of AI on human psychology - Barnum Effect</p>
           <div class="project-tags"><span>Psychology</span><span>AI in Society</span></div>
         </article>
-        <article class="project-card" style="--pc:var(--c1)">
+        <article class="project-card" style="--pc:var(--c1)" data-tools="">
           <h4>Algorithmic Pricing Optimization</h4><p>Optimizing a pricing agent working with limited stock, customer demographics, and more</p>
           <div class="project-tags"><span>Optimization</span><span>Agentic Integration</span><span>Algorithmic Pricing</span></div>
         </article>
-         <article class="project-card" style="--pc:var(--c1)">
+         <article class="project-card" style="--pc:var(--c1)" data-tools="">
           <h4>WNBA Datathon</h4><p>Understanding sports games through helping fans visualize game data / development over time</p>
           <div class="project-tags"><span>Machine Learning</span><span>User Interface</span></div>
           <a href="https://github.com/humnasul/wnba-datathon" target="_blank" rel="noopener">View project →</a>
         </article>
-        <article class="project-card" style="--pc:var(--c3)">
+        <article class="project-card" style="--pc:var(--c3)" data-tools="Lovable">
           <h4>Batch of Good</h4>
           <p>Built a platform for organizing local food donation events through corporate sponsorship</p>
           <div class="project-tags"><span>User Inferface</span><span>Customer Feedback</span><span>Social Good</span></div>
           <a href="https://batch-of-good.lovable.app" target="_blank" rel="noopener">View project →</a>
         </article>
       </div>
+      <div class="more-wrap"><button class="more-btn" id="more-projects" hidden></button></div>
 
       <h3>Leadership &amp; Community</h3>
       <div class="entry" style="--entry-c:var(--c1)">
@@ -958,6 +987,45 @@
     const mark = () => img.closest('.photo').classList.add('missing');
     if (img.complete && !img.naturalWidth) mark(); else img.addEventListener('error', mark);
   });
+
+  /* ---------- projects: "Built with" chips + "view more" ---------- */
+  (function(){
+    const cards = [...document.querySelectorAll('#projects .project-card')];
+    if (!cards.length) return;
+    const toolColor = name => {             // same tool → same color everywhere
+      let h = 0; for (const ch of name.toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      return palette[h % palette.length];
+    };
+    const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    cards.forEach(card => {
+      const list = (card.dataset.tools || '').split(',').map(t => t.trim()).filter(Boolean);
+      if (!list.length) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'tool-chips';
+      wrap.innerHTML = '<span class="tc-label">Built with</span>' +
+        list.map(t => `<span class="tool" style="--tc:${toolColor(t)}">${esc(t)}</span>`).join('');
+      const link = card.querySelector(':scope > a');
+      link ? card.insertBefore(wrap, link) : card.appendChild(wrap);
+    });
+
+    // show 6 at a time
+    const PAGE = 6;
+    const btn = document.getElementById('more-projects');
+    let shown = PAGE;
+    function update(revealFrom){
+      cards.forEach((c, i) => {
+        c.hidden = i >= shown;
+        if (revealFrom != null && i >= revealFrom && i < shown) {
+          c.classList.remove('reveal'); void c.offsetWidth; c.classList.add('reveal');
+        }
+      });
+      const left = cards.length - shown;
+      btn.hidden = left <= 0;
+      btn.innerHTML = `view more projects ↓<span class="n">(${left} more)</span>`;
+    }
+    btn.addEventListener('click', () => { const from = shown; shown += PAGE; update(from); });
+    update();
+  })();
 
   /* =====================================================================
      GUMBALL MACHINE
