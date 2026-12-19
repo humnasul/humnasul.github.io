@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Humna's Site!</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="#home" class="logo">HS<span>.</span></a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#recents">Recents</a>
+    <a href="#experience">Experience</a>
+    <a href="#resume">Résumé</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="kicker reveal">NEW YORK, NEW YORK</div>
+    <h1 class="reveal">
+      Hi, I’m<br>
+      <span class="line2">Humna</span>
+      <span class="line3">Sultan.</span>
+    </h1>
+    <p class="hero-copy reveal">
+      Please note that this page is under construction, and may contain filler content and TBD :) I’m a student and technologist working across <strong>AI, data, cloud, and human-centered systems</strong> — passionate about building sustainably and responsibly!
+    </p>
+    <div class="hero-cta reveal">
+      <a href="#recents" class="cta primary">See what I’m up to ↘</a>
+      <a href="#contact" class="cta secondary">Say hi!</a>
+    </div>
+  </div>
+
+  <div class="collage reveal" aria-hidden="true">
+    <div class="card poster">
+      <small>POSTED / LOWER MANHATTAN</small>
+      <h3>MAKE<br>THINGS<br>PEOPLE<br>REMEMBER.</h3>
+      <p>VOL. 01 / NYC</p>
+    </div>
+
+    <div class="card bodega">
+      <div class="awning"></div>
+      <div class="store">
+        <h4>IDEAS<br>& DELI</h4>
+        <p>OPEN LATE / COFFEE / CODE / CHAOS</p>
+        <div class="window"></div>
+      </div>
+    </div>
+
+    <div class="card city-receipt">
+      <div style="font-size:8px;letter-spacing:.12em">CORNER DELI / NEW YORK, NY</div>
+      <div class="receipt-rule"></div>
+      <h4>COFFEE,<br>CODE & A BAGEL</h4>
+      <p>1 × HALF-FINISHED IDEA<br>7 × OPEN BROWSER TABS<br>1 × SOMETHING WORTH BUILDING</p>
+      <div class="receipt-total"><span>TOTAL</span><span>ONE NYC MORNING</span></div>
+    </div>
+
+    <div class="sticker">MADE<br>IN NYC</div>
+
+    <div class="taxi">
+      <span class="wheel"></span>
+      <span class="wheel2"></span>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="marquee">
+  <span> DATA✦ AI ✦ CLOUD ✦ PEOPLE ✦ RESEARCH ✦ DESIGN ✦ COMMUNITY ✦</span>
+</div>
+
+<section class="section" id="about">
+  <div class="section-head reveal">
+    <div class="section-tag">01 / ABOUT</div>
+    <h2>I love work that is <em>impactful</em>, creative, and unexpectedly challenging.</h2>
+  </div>
+
+  <div class="about">
+    <div class="about-copy reveal">
+      <p>I’m interested in the parts of technology where systems, people, and decisions overlap!</p>
+      <p>I spend a lot of time thinking about AI tools, infrastructure, data, product behavior, and how people actually use the things we build.</p>
+      <p>Outside of technical work, I care about mentorship, community, and finding ways for people with different strengths to build something better together.</p>
+    </div>
+
+    <div class="about-notes reveal">
+      <div class="note">
+        <span>BASED IN</span>
+        <p>New York, NY</p>
+      </div>
+      <div class="note">
+        <span>CURRENTLY INTO...</span>
+        <p>Data · HCI · AI · Cloud</p>
+      </div>
+      <div class="note">
+        <span>ALWAYS DOWN FOR</span>
+        <p>New ideas, fun projects, and bagels!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section recents" id="recents">
+  <div class="section-head reveal">
+    <div class="section-tag">02 / RECENTS</div>
+    <h2>Things I’ve been <em>doing lately...</em></h2>
+  </div>
+
+  <div class="blog-feed" id="blog-feed"></div>
+  <p class="blog-more reveal"><a href="archive.html" class="cta primary">Browse the archive ↗</a></p>
+</section>
+
+<section class="section" id="experience">
+  <div class="section-head reveal">
+    <div class="section-tag">03 / EXPERIENCE</div>
+    <h2>Places I’ve been <em>learning by doing.</em></h2>
+  </div>
+  <div class="timeline reveal" id="job-list"></div>
+  <dialog class="job-dialog" id="job-dialog" aria-labelledby="jd-title">
+    <div class="jd-top">
+      <div class="jd-meta" id="jd-meta"></div>
+      <h3 id="jd-title"></h3>
+      <div class="jd-role" id="jd-role"></div>
+      <button class="jd-close" id="jd-close" aria-label="Close">×</button>
+    </div>
+    <div class="jd-body" id="jd-body"></div>
+  </dialog>
+</section>
+
+<section class="section resume" id="resume">
+  <div class="resume-box reveal">
+    <div>
+      <div class="section-tag">04 / RÉSUMÉ</div>
+      <h2>Want the <em>full picture?</em></h2>
+    </div>
+    <div class="resume-side">
+      <p>Check out my resume for more detail and feel free to contact me!</p>
+      <a href="resume.pdf" class="resume-link">
+        <span>View résumé</span><span>↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="section-head reveal">
+    <div class="section-tag">05 / CONTACT</div>
+    <h2>Let's work <em>together!</em></h2>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-copy reveal">
+      I’m always interested in conversations around human-behavior and technology, specifically ethical tech and bias when intersected with data and AI!
+    </div>
+
+    <div class="contact-links reveal">
+      <a href="mailto:hs2345@cornell.edu"><span>Email</span><span>↗</span></a>
+      <a href="https://www.linkedin.com/in/humna-sultan/"><span>LinkedIn</span><span>↗</span></a>
+      <a href="https://github.com/humnasul"><span>GitHub</span><span>↗</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Humna Sultan</span>
+  <span>Built While Drinking Mountain Dew</span>
+  <a href="#home">BACK TO TOP ↑</a>
+</footer>
+
+<script src="posts.js"></script>
+<script>
+
+/* =========================================================
+   EXPERIENCE — edit this list to change the rows AND the popups.
+   Click a row on the site -> the popup shows the details below.
+
+   year     : shown on the left of the row
+   company  : row title + popup title
+   role     : your job title
+   location : shown on the right of the row
+   dates    : e.g. "Jun 2025 – Aug 2025" (shown in the popup)
+   about    : paragraphs; leave a blank line between them.
+              <a href>, <strong>, <em> work here too.
+   bullets  : (optional) short list of what you did / achieved
+   tags     : (optional) tools or skills, shown as little labels
+   ========================================================= */
+const JOBS = [
+  {
+    year: "NOW",
+    company: "Cornell Weill Medicine",
+    role: "Product Manager + Developer",
+    location: "NEW YORK",
+    dates: "2026 – Present",
+    about: `TBD - ignore below!
+
+Add a second paragraph for context: the team, the problem you’re solving, who it helps.`,
+    bullets: ["Something you shipped or led", "Something you measured or improved"],
+    tags: ["Product", "Development"]
+  },
+  {
+    year: "2026",
+    company: "Samsung Electronics America",
+    role: "AI Applications Intern",
+    location: "Englewood, NJ",
+    dates: "Summer 2026",
+    about: `TBD - ignore below!`,
+    bullets: ["Key contribution one", "Key contribution two"],
+    tags: ["AI", "Applications"]
+  },
+  {
+    year: "2026",
+    company: "Mobile AI Cybersecurity Computing Laboratory",
+    role: "Machine Learning Research Analyst",
+    location: "Hoboken, NJ",
+    dates: "2026",
+    about: `TBD - ignore below!`,
+    bullets: ["Key contribution one", "Key contribution two"],
+    tags: ["Machine learning", "Research", "Security"]
+  },
+  {
+    year: "2025",
+    company: "Prudential Financial",
+    role: "Cloud Software Engineering Intern",
+    location: "Newark, NJ",
+    dates: "Summer 2025",
+    about: `TBD - ignore below!`,
+    bullets: ["Key contribution one", "Key contribution two"],
+    tags: ["Cloud", "Software engineering"]
+  }
+];
+
+/* ---------- renders the rows + popup (no need to edit below) ---------- */
+(function renderJobs(){
+  const list = document.getElementById("job-list");
+  const dlg = document.getElementById("job-dialog");
+  if(!list || !dlg) return;
+  const $ = id => document.getElementById(id);
+  const mk = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text !== undefined) e.textContent = text;
+    return e;
+  };
+
+  JOBS.forEach(j=>{
+    const row = mk("button","job");
+    row.type = "button";
+    row.setAttribute("aria-haspopup","dialog");
+    row.appendChild(mk("div","job-year",j.year));
+    const mid = mk("div");
+    mid.append(mk("h3",null,j.company), mk("p",null,j.role));
+    row.appendChild(mid);
+    const loc = mk("div","job-loc",j.location);
+    loc.appendChild(mk("span","more","Details +"));
+    row.appendChild(loc);
+    row.addEventListener("click", ()=> open(j));
+    list.appendChild(row);
+  });
+
+  function open(j){
+    $("jd-meta").textContent = [j.dates, j.location].filter(Boolean).join("  /  ");
+    $("jd-title").textContent = j.company;
+    $("jd-role").textContent = j.role;
+    const body = $("jd-body");
+    body.innerHTML = (j.about||"").trim().split(/\n\s*\n/)
+      .map(p => "<p>" + p.trim().replace(/\n/g,"<br>") + "</p>").join("");
+    if(j.bullets && j.bullets.length){
+      const ul = mk("ul");
+      j.bullets.forEach(b=>{ const li = document.createElement("li"); li.innerHTML = b; ul.appendChild(li); });
+      body.appendChild(ul);
+    }
+    if(j.tags && j.tags.length){
+      const t = mk("div","jd-tags");
+      j.tags.forEach(x=> t.appendChild(mk("span",null,x)));
+      body.appendChild(t);
+    }
+    dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+
+  $("jd-close").addEventListener("click", ()=> dlg.close());
+  dlg.addEventListener("click", e=>{ if(e.target === dlg) dlg.close(); }); // click outside to close
+})();
+
+
+renderBlog("blog-feed", {limit: 5});
+
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
