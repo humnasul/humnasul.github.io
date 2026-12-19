@@ -282,11 +282,12 @@
   .gumball.shake{animation:shake .6s}
   @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
   .gumball .bubble{
-    position:absolute;right:100%;bottom:60px;margin-right:6px;white-space:nowrap;
+    position:absolute;right:100%;bottom:96px;margin-right:2px;white-space:nowrap;
     background:var(--ink);color:var(--paper);font:500 12px var(--sans);padding:7px 11px;border-radius:8px;
     opacity:0;transform:translateX(6px);transition:all .2s;pointer-events:none;
   }
-  .gumball:hover .bubble,.gumball:focus-visible .bubble{opacity:1;transform:none}
+  .gumball:hover .bubble,.gumball:focus-visible .bubble,.gumball.peek .bubble,.gumball.hello .bubble{opacity:1;transform:none}
+  .gumball .bubble::after{content:"";position:absolute;right:-5px;bottom:10px;border:6px solid transparent;border-left-color:var(--ink);border-right:0}
 
   /* pop-up window */
   .gb-overlay{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;
@@ -307,7 +308,12 @@
   .gb-sprite{position:relative;display:block;aspect-ratio:379/580}
   .gb-sprite img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
   .gb-sprite img.on{opacity:1}
-  .gb-sprite-sm{width:66px}
+  .gb-sprite-sm{width:108px;filter:drop-shadow(0 10px 14px rgba(60,30,50,.22))}
+  /* idle bob + occasional wiggle so it gets noticed */
+  .gumball .gb-sprite-sm{animation:gbBob 3.2s ease-in-out infinite}
+  .gumball:hover .gb-sprite-sm{animation:none}
+  @keyframes gbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .gumball.peek .gb-sprite-sm{animation:shake .6s}
   .gb-sprite-lg{width:190px}
   .gb-sprite-lg.shake{animation:shake .5s}
   /* gumball drops from the hole: 57% across, 82% down the drawing */
@@ -383,8 +389,9 @@
     h2{font-size:32px}
     .entry,.feed li{grid-template-columns:1fr;gap:4px}
     .entry::before{left:-12px}
-    .gumball{right:12px;bottom:12px;transform:scale(.7);transform-origin:bottom right;opacity:.92}
-    .gumball:hover{transform:scale(.7) translateY(-4px)}
+    .gumball{right:10px;bottom:10px}
+    .gb-sprite-sm{width:76px}
+    .gumball .bubble{bottom:70px;font-size:11px}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -1123,6 +1130,13 @@
     panel.querySelector('[data-again]').addEventListener('click', () => dispense(kind));
     panel.querySelector('[data-back]')?.addEventListener('click', showChoices);
   }
+
+  // say hello once on load, then a little wiggle now and then
+  setTimeout(() => { gbBtn.classList.add('hello'); setTimeout(() => gbBtn.classList.remove('hello'), 4000); }, 1200);
+  if (!reduce) setInterval(() => {
+    if (!overlay.hidden || gbBtn.matches(':hover')) return;
+    gbBtn.classList.add('peek'); setTimeout(() => gbBtn.classList.remove('peek'), 1600);
+  }, 12000);
 
   gbBtn.addEventListener('click', openMachine);
   gbBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMachine(); } });
