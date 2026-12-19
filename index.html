@@ -783,8 +783,8 @@
 </div>
 
 <!-- ================= GUMBALL MACHINE ================= -->
-<div class="gumball" id="gumball" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open the gumball machine">
-  <span class="bubble">pick a gumball ✦</span>
+<div class="gumball" id="gumball" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Turn the gumball machine for a song I've been listening to">
+  <span class="bubble">turn the knob for a song ♫</span>
   <span class="gb-sprite gb-sprite-sm" aria-hidden="true">
     <img src="images/gumball/gumball-1.png" alt="" class="on">
     <img src="images/gumball/gumball-2.png" alt="">
@@ -946,6 +946,10 @@
      folder, then copy one line below and change it. Newest at the top.
      ===================================================================== */
   const GUMBALL = {
+    // which gumballs are turned on. Only one = click the machine and it goes straight to it.
+    // To add the others later: enabled: ['song', 'bake', 'art']
+    enabled: ['song'],
+
     songsUrl: 'https://gumball-spotify.humnasultan.workers.dev/recent',
     fallbackPlaylist: '2XcpOFixCnc8DHQ5OwGz06',   // shown if Spotify can't be reached
 
@@ -964,7 +968,7 @@
 
   const FLAVORS = {
     bake: { label: 'Something I baked',  hint: 'a random recent bake',      color: '#f29d38', icon: '🧁' },
-    song: { label: "A song I'm into",    hint: 'from my recent Spotify plays', color: '#13a89e', icon: '♫' },
+    song: { label: "A song I've been listening to",    hint: 'from my recent Spotify plays', color: '#13a89e', icon: '♫' },
     art:  { label: 'Art I made',          hint: 'a random recent piece',     color: '#7b5cff', icon: '✎' },
   };
 
@@ -995,8 +999,8 @@
   function openMachine(){
     overlay.hidden = false;
     document.body.style.overflow = 'hidden';
-    showChoices();
-    setTimeout(() => panel.querySelector('button')?.focus(), 50);
+    if (GUMBALL.enabled.length === 1) dispense(GUMBALL.enabled[0]);
+    else { showChoices(); setTimeout(() => panel.querySelector('button')?.focus(), 50); }
   }
   function closeMachine(){
     overlay.hidden = true;
@@ -1009,7 +1013,7 @@
       <h3 id="gb-heading">Pick a gumball ✦</h3>
       <p class="gb-sub">Each one holds something random from my week.</p>
       <div class="gb-choices">
-        ${Object.entries(FLAVORS).map(([k, f]) => `
+        ${Object.entries(FLAVORS).filter(([k]) => GUMBALL.enabled.includes(k)).map(([k, f]) => `
           <button class="gb-choice" data-flavor="${k}" style="--gc:${f.color}">
             <span class="gb-ball" aria-hidden="true">${f.icon}</span>
             <span><b>${f.label}</b><small>${f.hint}</small></span>
@@ -1022,20 +1026,29 @@
   async function dispense(kind){
     if (busy) return; busy = true;
     const f = FLAVORS[kind];
-    panel.innerHTML = `<div class="gb-loading" style="--gc:${f.color}">turning the knob…</div>`;
+    panel.innerHTML = `<h3 id="gb-heading" class="gb-kind" style="--gc:${f.color}">${f.label}</h3>
+      <div class="gb-loading" style="--gc:${f.color}">turning the knob…</div>`;
     const resultPromise = getItem(kind);   // start fetching while it animates
     if (!reduce){
       showFrame(big, 0);
       big.classList.remove('shake'); void big.offsetWidth; big.classList.add('shake');
-      await turnKnob(big, 170);
+      await sleep(450);
+      await turnKnob(big, 240);            // first turn
+      await sleep(200);
+      showFrame(big, 0); await sleep(160);
+      big.classList.remove('shake'); void big.offsetWidth; big.classList.add('shake');
+      await turnKnob(big, 240);            // second turn: clunk!
+      await sleep(250);
       drop.style.setProperty('--drop', f.color);
       await drop.animate([
-        { opacity: 1, transform: 'translateY(0) scale(.5)' },
-        { opacity: 1, transform: 'translateY(34px) scale(1)', offset: .5 },
-        { opacity: 1, transform: 'translateY(24px) scale(1)', offset: .65 },
-        { opacity: 1, transform: 'translateY(34px) scale(1.15)', offset: .82 },
-        { opacity: 0, transform: 'translateY(34px) scale(2.2)' }
-      ], { duration: 750, easing: 'ease-out' }).finished;
+        { opacity: 1, transform: 'translate(0,0) scale(.4)' },
+        { opacity: 1, transform: 'translate(0,38px) scale(1)',      offset: .35 },
+        { opacity: 1, transform: 'translate(6px,22px) scale(1)',    offset: .5 },
+        { opacity: 1, transform: 'translate(12px,38px) scale(1)',   offset: .65 },
+        { opacity: 1, transform: 'translate(16px,31px) scale(1)',   offset: .75 },
+        { opacity: 1, transform: 'translate(20px,38px) scale(1.1)', offset: .88 },
+        { opacity: 0, transform: 'translate(20px,38px) scale(2.6)' }
+      ], { duration: 1300, easing: 'ease-out' }).finished;
       showFrame(big, 0);
     }
     const item = await resultPromise;
@@ -1099,7 +1112,7 @@
         ${body}
         <div class="gb-actions">
           <button class="gb-btn primary" data-again>another one ↻</button>
-          <button class="gb-btn ghost" data-back>← pick a different gumball</button>
+          ${GUMBALL.enabled.length > 1 ? '<button class="gb-btn ghost" data-back>← pick a different gumball</button>' : ''}
         </div>
       </div>`;
     const img = panel.querySelector('.gb-photo img');
@@ -1108,7 +1121,7 @@
       if (img.complete && !img.naturalWidth) mark(); else img.addEventListener('error', mark);
     }
     panel.querySelector('[data-again]').addEventListener('click', () => dispense(kind));
-    panel.querySelector('[data-back]').addEventListener('click', showChoices);
+    panel.querySelector('[data-back]')?.addEventListener('click', showChoices);
   }
 
   gbBtn.addEventListener('click', openMachine);
