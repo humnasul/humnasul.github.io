@@ -331,6 +331,21 @@
   @media (max-width:1100px){.scrapbook.preview{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:880px){.scrapbook.preview .polaroid:nth-child(3){display:block}}
   @media (max-width:480px){.scrapbook,.scrapbook.preview{grid-template-columns:1fr;gap:24px}.polaroid{max-width:360px;width:100%;justify-self:center}}
+  /* Readable emphasis and industry descriptions */
+  strong,b{font-weight:600}
+  .industry-bullets{margin:12px 0 0;padding-left:19px;font:400 15px/1.65 var(--sans);color:var(--ink-2)}
+  .industry-bullets li{padding-left:3px;margin:0 0 9px}
+  .industry-bullets li:last-child{margin-bottom:0}
+  .industry-bullets li::marker{color:var(--entry-c,var(--accent))}
+  .industry-bullets strong,.entry .detail strong{color:var(--ink);font-weight:600}
+  .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+  .project-card{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--pc,var(--accent));border-radius:12px;padding:18px;min-width:0}
+  .project-card h4{font:500 21px/1.25 var(--serif);margin:0 0 8px}
+  .project-card p{font:400 14px/1.55 var(--sans);color:var(--ink-2);margin:0 0 12px}
+  .project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .project-tags span{font:500 11px/1.4 var(--sans);padding:4px 8px;border-radius:999px;background:var(--paper-2)}
+  .project-card a{font:500 12px var(--mono);color:var(--accent)}
+  @media (min-width:881px){aside{overflow-y:auto}}
 </style>
 </head>
 <body>
@@ -355,9 +370,10 @@
       <ul role="tablist">
         <li><button role="tab" data-tab="about"      aria-selected="true"><span class="num">01</span>About</button></li>
         <li><button role="tab" data-tab="experience" aria-selected="false"><span class="num">02</span>Experience</button></li>
-        <li><button role="tab" data-tab="recents"    aria-selected="false"><span class="num">03</span>Recents</button></li>
-        <li><button role="tab" data-tab="resume"     aria-selected="false"><span class="num">04</span>Resume</button></li>
-        <li><button role="tab" data-tab="contact"    aria-selected="false"><span class="num">05</span>Contact</button></li>
+        <li><button role="tab" data-tab="projects" aria-selected="false"><span class="num">03</span>Projects</button></li>
+        <li><button role="tab" data-tab="recents"    aria-selected="false"><span class="num">04</span>Recents</button></li>
+        <li><button role="tab" data-tab="resume"     aria-selected="false"><span class="num">05</span>Resume</button></li>
+        <li><button role="tab" data-tab="contact"    aria-selected="false"><span class="num">06</span>Contact</button></li>
       </ul>
     </nav>
 
@@ -386,7 +402,7 @@
       <h2>Building data &amp; AI systems that are <em>accountable</em> to the people they serve.</h2>
       <p class="lede">Hey! I'm Humna, nice to meet you! I'm a master's student studying Data Science &amp; Decision Analytics at Cornell University, graduating in May 2027!</p>
       <p>I'm passionate about understanding how tech can be leveraged to help people at scale! Being able to <b>interpret data, establish reasoning, and communicate with individuals affected by the issues that I strive to solve</b> are at the core of my motivation.</p>
-      <p>Most recently, I was an <b>AI Applications Intern at Samsung Electronics</b>, working on enterprise AI integration. Previously, I was a <b>Cloud Engineering Intern at Prudential Financial</p>b>! Outside of research and engineering, I spend a lot of time creating unique projects at the intersection of art and tech, building community for women in tech in New York City, and baking!</p>
+      <p>Most recently, I was an <b>AI Applications Intern at Samsung Electronics</b>, working on enterprise AI integration. Previously, I was a <b>Cloud Engineering Intern at Prudential Financial</b>! Outside of research and engineering, I spend a lot of time creating unique projects at the intersection of art and tech, building community for women in tech in New York City, and baking!</p>
 
       <h3>Research Interests</h3>
       <div class="tags" id="tags">
@@ -429,7 +445,7 @@
       <ul class="feed">
         <li><time>Now</time><div>Exploring governance frameworks for generative AI!</div></li>
         <li><time>Now</time><div>Building PionAir - applying AI and data methods to problems in the biological sciences & environmental conservation!</div></li>
-        <li><time>Now</time><div>Attending ackathons, seminars, showcases, and more in NYC!</div></li>
+        <li><time>Now</time><div>Attending hackathons, seminars, showcases, and more in NYC!</div></li>
       </ul>
       <p class="muted" style="margin:28px 0 14px;font-size:14px">Proud member of</p>
       <!-- auto-filled from the Affiliations list on the Experience page -->
@@ -439,19 +455,16 @@
     <!-- ---------- EXPERIENCE ---------- -->
     <section id="experience" role="tabpanel">
       <p class="eyebrow">Experience</p>
-      <h2>Industry, research &amp; <em>leadership</em>.</h2>
+      <h2>Industry &amp; <em>research</em>.</h2>
       <p class="muted">Click any role to expand.</p>
 
-      <h3>Industry</h3>
+      <h3>Industry Experience</h3>
       <div class="entry" style="--entry-c:var(--c5)">
         <div class="when">Summer 2026</div>
         <div>
           <p class="title">AI Applications Intern</p>
           <p class="org">Samsung Electronics America</p>
-          <div class="detail"><div><p>Developed an e-commerce insights agent using Samsung AI Agent Development Kit (ADK) & Claude Agent SDK integrated with supply chain data analytics APIs, enabling automated extraction and interpretation of sales and performance data emphasizing critical KPIs.
-            <br>Leveraged Google Cloud Platform & Gemini Enterprise AI Agent Platform to access, manage, and query e-commerce datasets, supporting end-to-end testing and validation of an AI-powered analytics pipeline.
-            <br>Collaborated with e-commerce stakeholders to identify pain points, integrating data-driven decision making in automation.
-            <br>Participated in hackathon in collaboration w/ United Nations to create a proposed pipeline for the donation of refurbished items. Spoke to community organizations about their needs and concerns, performed data analysis, & translated local needs to business initiatives.</p></div></div>
+          <div class="detail"><div><ul class="industry-bullets"><li>Developed an e-commerce insights agent using <strong>Samsung AI Agent Development Kit (ADK) & Claude Agent SDK</strong> integrated with supply chain data analytics APIs, enabling automated extraction and interpretation of sales and performance data emphasizing critical KPIs.</li><li>Leveraged <strong>Google Cloud Platform & Gemini Enterprise AI Agent Platform</strong> to access, manage, and query e-commerce datasets, supporting end-to-end testing and validation of an AI-powered analytics pipeline.</li><li>Collaborated with e-commerce stakeholders to identify pain points, integrating data-driven decision making in automation.</li><li>Participated in hackathon in collaboration w/ United Nations to create a proposed pipeline for the donation of refurbished items. Spoke to community organizations about their needs and concerns, performed data analysis, & translated local needs to business initiatives.</li></ul></div></div>
         </div>
         <span class="toggle">+</span>
       </div>
@@ -460,32 +473,18 @@
         <div>
           <p class="title">Cloud Engineering Intern</p>
           <p class="org">Prudential Financial</p>
-          <div class="detail"><div><p>Optimized financial transaction workflows for 15+ clients by implementing AWS data migration and automation pipelines using AWS S3, AWS ECS, AWS CloudFormation, and AWS EventBridge, resulting in a 40% increase in team throughput.
-            <br>Executed Agile and Scrum practices and supported CI/CD deployment workflows to accelerate delivery timelines and improve cross‑team coordination.
-            <br>Collaborated with cloud engineering team members to refine infrastructure designs, resolve code defects, and implement secure data‑handling workflows in production systems.
-            <br>Managed version control workflows using Git and Bitbucket to ensure production reliability, maintain change traceability, and support consistent deployment practices.</p></div></div>
+          <div class="detail"><div><ul class="industry-bullets"><li>Optimized financial transaction workflows for <strong>15+ clients</strong> by implementing AWS data migration and automation pipelines using AWS S3, AWS ECS, AWS CloudFormation, and AWS EventBridge, resulting in a <strong>40% increase in team throughput</strong>.</li><li>Executed Agile and Scrum practices and supported <strong>CI/CD deployment workflows</strong> to accelerate delivery timelines and improve cross‑team coordination.</li><li>Collaborated with cloud engineering team members to refine infrastructure designs, resolve code defects, and implement secure data‑handling workflows in production systems.</li><li>Managed version control workflows using <strong>Git and Bitbucket</strong> to ensure production reliability, maintain change traceability, and support consistent deployment practices.</li></ul></div></div>
         </div>
         <span class="toggle">+</span>
       </div>
 
-      <h3>Leadership &amp; Community</h3>
-      <div class="entry" style="--entry-c:var(--c1)">
-        <div class="when">September 2026 - Present</div>
-        <div>
-          <p class="title">Ambassador</p>
-          <p class="org">Women Techmakers (Google)</p>
-          <div class="detail"><div><p>Host and support events for women in technology across New York City.</p></div></div>
-        </div>
-        <span class="toggle">+</span>
-      </div>
+      <h3>Research Experience</h3>
+      <!-- Replace these placeholders with your research roles. -->
       <div class="entry" style="--entry-c:var(--c2)">
-        <div class="when"><i class="todo">April 2024 - May 2026</i></div>
-        <div>
-          <p class="title">President</p>
-          <p class="org">Stevens Women in Computer Science (SWiCS)</p>
-          <div class="detail"><div><p>Led the organization for over a year; co-organized Quack Hacks 2025, Stevens’ first student-run hackathon, and the first-ever Women’s Gala.</p></div></div>
-        </div>
-        <span class="toggle">+</span>
+        <div class="when">Dates</div><div><p class="title">Research role</p><p class="org">Institution / Lab</p><div class="detail"><div><p>Research description, methods, and findings.</p></div></div></div><span class="toggle">+</span>
+      </div>
+      <div class="entry" style="--entry-c:var(--c3)">
+        <div class="when">Dates</div><div><p class="title">Research role</p><p class="org">Institution / Lab</p><div class="detail"><div><p>Research description, methods, and findings.</p></div></div></div><span class="toggle">+</span>
       </div>
 
       <h3>Affiliations</h3>
@@ -520,6 +519,48 @@
           <span class="aname">IEEE</span>
         </a>
       </div>
+    </section>
+
+    <!-- ---------- PROJECTS ---------- -->
+    <section id="projects" role="tabpanel">
+      <p class="eyebrow">Projects</p>
+      <h2>Building &amp; <em>connecting</em>.</h2>
+      <h3>Projects</h3>
+      <div class="project-grid">
+        <article class="project-card" style="--pc:var(--c3)">
+          <h4>PionAir</h4>
+          <p>Applying AI and data methods to problems in the biological sciences &amp; environmental conservation.</p>
+          <div class="project-tags"><span>AI</span><span>Data Science</span></div>
+          <a href="https://github.com/humnasul/pionair-hack" target="_blank" rel="noopener">View project →</a>
+        </article>
+        <!-- Duplicate this card for additional projects. -->
+        <article class="project-card" style="--pc:var(--c2)">
+          <h4>Project title</h4><p>Short project description.</p>
+          <div class="project-tags"><span>Technology</span></div>
+          <!-- Add a GitHub or demo link here. -->
+        </article>
+      </div>
+
+      <h3>Leadership &amp; Community</h3>
+      <div class="entry" style="--entry-c:var(--c1)">
+        <div class="when">September 2026 - Present</div>
+        <div>
+          <p class="title">Ambassador</p>
+          <p class="org">Women Techmakers (Google)</p>
+          <div class="detail"><div><p>Host and support events for women in technology across New York City.</p></div></div>
+        </div>
+        <span class="toggle">+</span>
+      </div>
+      <div class="entry" style="--entry-c:var(--c2)">
+        <div class="when"><i class="todo">April 2024 - May 2026</i></div>
+        <div>
+          <p class="title">President</p>
+          <p class="org">Stevens Women in Computer Science (SWiCS)</p>
+          <div class="detail"><div><p>Led the organization for over a year; co-organized Quack Hacks 2025, Stevens’ first student-run hackathon, and the first-ever Women’s Gala.</p></div></div>
+        </div>
+        <span class="toggle">+</span>
+      </div>
+
     </section>
 
     <!-- ---------- RECENTS ---------- -->
